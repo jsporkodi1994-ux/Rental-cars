@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Car Listing Grid */
+.car-listing { padding: 80px 0; }
+.listing-header { display: flex; justify-content: space-between; margin-bottom: 30px; }
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.car-card {
+    background: white;
+    border: 1px solid #e0e6ed;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 15px;
+    transition: transform 0.3s ease;
+}
+
+.car-card:hover { transform: translateY(-5px); }
+
+.car-img-wrapper img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.car-info h3 { font-size: 16px; margin: 15px 0 5px; }
+.price { font-size: 22px; font-weight: 700; }
+.price span { font-size: 14px; color: #888; font-weight: 400; }
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    background: #f8f9ff;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 15px 0;
+    font-size: 11px;
+}
+
+.specs-grid i { color: #12bacc; margin-right: 5px; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.rating { color: #facc15; font-weight: 700; }
+.rent-btn {
+    background: #12bacc;
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+        
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.page {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.page.active { background: #12bacc; color: white; }
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+    <section class="car-listing">
+        <div class="container">
+            <div class="listing-header">
+                <nav>Home > Cars > <strong>Saloon</strong></nav>
+                <a href="filter.html" class="filter-btn">Filter <i class="fa-solid fa-sliders"></i></a>
+            </div>
+             <div class="car-grid">
+        <div class="car-card">
+            <img src="p5.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Mahindra Fortuner 2025</h3>
+                <p class="price"><strong>1,480</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 4,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Manual</div>
+                    <div class="spec-item"><i class="icon-user"></i> 7 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.7</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="s2.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Wets wagen Maxima 2024</h3>
+                <p class="price"><strong>2,300</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 8,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.9</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="s3.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Skoda Kodlaq Platinum  2025</h3>
+                <p class="price"><strong>1,200</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 5,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i>Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 5.0</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+        </div>
+
+         <div class="car-grid">
+        <a href="shop.html"><div class="car-card">
+            <img src="s4.png" alt="BMW M4" class="car-img" height="300%" width="100%">
+            <div class="car-info">
+                <h3>Toyoto Fortuner 2023</h3>
+                <p class="price"><strong>1,800</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 4,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Manual</div>
+                    <div class="spec-item"><i class="icon-user"></i> 7 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.7</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div></a>
+
+          <div class="car-card">
+            <img src="s5.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Nissan Maxima 2025</h3>
+                <p class="price"><strong>2,300</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 8,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.9</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="s6.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>bmw Z Platinum 2025</h3>
+                <p class="price"><strong>1,900</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 5,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i>Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 5.0</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+        </div>
+                
+        </div>
+
+        <div class="pagination">
+        <span class="page active">1</span>
+        <span class="page">2</span>
+        <span class="page">3</span>
+        <span class="page">4</span>
+        <span class="dots">..</span>
+        <span class="page">20</span>
+    </div>
+    </section>
+
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

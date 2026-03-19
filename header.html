@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>Document</title>
+    <style>
+        body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background:white;
+    padding: 10px 20px;
+    
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-weight: 500;
+}
+
+
+.menu-item {
+    position: relative;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Background Image Layer */
+.menu-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px);
+    z-index: 0;
+}
+
+/* Dark overlay (for readability) */
+.menu-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1;
+}
+
+/* Text above blur */
+.menu-item {
+    z-index: 2;
+}
+
+/* Individual Images */
+/*
+.pickup::before {
+    background-image: url("pickup.png");
+}
+
+.van::before {
+    background-image: url("van.png");
+}
+
+.saloon::before {
+    background-image: url("saloon.png");
+}
+
+.offroad::before {
+    background-image: url("off.png");
+}
+
+.sports::before {
+    background-image: url("sports.png");
+}
+    */
+
+/* Hover effect */
+.menu-item:hover::before {
+    filter: blur(2px);
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+
+.icons {
+    display: flex;
+    gap: 50px;
+    font-size: 18px;
+    cursor: pointer;float: right;
+}
+
+.icons i:hover {
+    color: gray;
+}
+
+ .profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-pic {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  width: 100px;
+  height: 100px;
+}
+
+
+
+/* Dropdown menu */
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  display: none;
+  flex-direction: column;
+  min-width: 200px;
+  z-index: 100;
+}
+
+.dropdown-menu a {
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f9f9f9;
+}
+
+.logout {
+  color: #5cb85c;
+}
+
+/* Show dropdown on hover or focus */
+.profile-container:hover .dropdown-menu,
+.profile-container:focus-within .dropdown-menu {
+  display: flex;
+}
+.mid{ display: flex; justify-content: space-around;gap: 50px;padding: 5px;}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+
+       
+    <ul>
+
+         <div class="logo">
+        <img src="logo.PNG">
+    </div>
+    <div class="mid">
+        <li><a href="home.html">Home</a></li>
+        
+       <div class="profile-container">
+      <li><a href="#"  class="profile-pic" aria-haspopup="true" aria-expanded="false">Cars</a></li>
+      <div class="dropdown-menu">
+       
+          <a href="pickup.html">Pickup Cars</a>
+          <a href="van.html">Van Cars</a>
+          <a href="saloon.html">Saloon Cars</a>
+          <a href="offroad.html">Off-Road Cars</a>
+          <a href="sports.html">Sports Cars</a>
+       
+  
+      </div>
+    </div>
+       
+
+        <li><a href="price.html">Pricing</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+
+        </div>
+        
+          <div class="icons">
+        <i class="fas fa-search"></i>
+        <a href="shop.html"><i class="fas fa-shopping-bag"></i></a>
+        <i class="fas fa-user"></i>
+    </div>
+    </ul>
+
+     
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const profileBtn = document.querySelector('.profile-pic');
+    const dropdown = document.querySelector('.dropdown-menu');
+
+    function openMenu() {
+      dropdown.style.display = 'flex';
+      profileBtn.setAttribute('aria-expanded', 'true');
+      document.addEventListener('click', onClickOutside);
+      document.addEventListener('keydown', onEscape);
+    }
+
+    function closeMenu() {
+      dropdown.style.display = 'none';
+      profileBtn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('click', onClickOutside);
+      document.removeEventListener('keydown', onEscape);
+    }
+
+    function toggleMenu() {
+      const isOpen = dropdown.style.display === 'flex';
+      isOpen ? closeMenu() : openMenu();
+    }
+
+    function onClickOutside(e) {
+      if (!dropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+        closeMenu();
+      }
+    }
+
+    function onEscape(e) {
+      if (e.key === 'Escape') {
+        closeMenu();
+        profileBtn.focus();
+      }
+    }
+
+    profileBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleMenu();
+    });
+  });
+</script>
+</body>
+</html>

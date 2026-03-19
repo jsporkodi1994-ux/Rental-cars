@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+
+        :root {
+    --primary-teal: #1bc1d7;
+    --card-bg: #f5f7ff;
+    --text-muted: #555;
+}
+
+
+        body {
+    font-family: 'poppins' , sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.breadcrumb {
+    margin-bottom: 40px;
+    font-size: 14px;
+}
+
+/* Who We Are Section */
+.who-we-are {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.image-container img {
+    width: 400px;
+    height: auto;
+    border-radius: 20px;
+}
+
+.content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+/* Why Choose Us Section */
+.why-choose-us {
+    text-align: center;
+}
+
+.why-choose-us h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    background: #f1f4ff; /* Light blue tint from the image */
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    padding: 0 10px;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: #555;
+    padding: 0 10px 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .who-we-are { flex-direction: column; }
+    .features-grid { grid-template-columns: 1fr; }
+    .image-container img { width: 100%; }
+}
+
+
+.how-it-works {
+    max-width: 1100px;
+    margin: 50px auto;
+    font-family: 'Inter', sans-serif;
+    padding: 20px;
+}
+
+/* Stats Styling */
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.stat-item h2 {
+    color: var(--primary-teal);
+    font-size: 3rem;
+    margin: 0;
+}
+
+.stat-item p {
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-muted);
+}
+
+/* Main Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.steps-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.step-card {
+    background-color: var(--card-bg);
+    border: 1px solid #e0e6f0;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.step-card:hover {
+    transform: translateX(10px);
+    border-color: var(--primary-teal);
+}
+
+.step-thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.step-text h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+}
+
+.step-text p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.main-visual {
+    width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .stats-container { flex-direction: column; gap: 30px; }
+}
+
+
+
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+    <div class="about-page">
+    <nav class="breadcrumb">Home > <strong>About</strong></nav>
+
+    <section class="who-we-are">
+        <div class="image-container">
+            <img src="a1.png" alt="Our Team">
+        </div>
+        <div class="content">
+            <h1>Who We Are</h1>
+            <p>At Stradaluxe, we provide a wide range of rental vehicles to suit every journey and lifestyle. From compact city cars and family-friendly SUVs to rugged off-roaders and premium luxury sedans, our diverse fleet is designed to meet your exact needs.</p>
+            <p>Whether you're commuting, road tripping, or arriving in style, we make car rental simple, flexible, and reliable backed by quality service and full time support.</p>
+        </div>
+    </section>
+
+    <section class="why-choose-us">
+        <h2>Why Choose Us</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <img src="a2.png" alt="Customer Support">
+                <h3>Customer Support</h3>
+                <p>Our dedicated customer support team is available only emergency time 24h to assist you with any questions or concerns, ensuring a smooth rental experience.</p>
+            </div>
+            <div class="feature-card">
+                <img src="a3.png" alt="Affordable Rates">
+                <h3>Affordable Rates</h3>
+                <p>We offer competitive and transparent pricing, ensuring you get the best value for your rental without any hidden fees.</p>
+            </div>
+            <div class="feature-card">
+                <img src="a4.png" alt="No Hidden Charges">
+                <h3>No Hidden Charges</h3>
+                <p>We believe in transparency, so our pricing is clear from the start. No hidden charges, no unexpected costs just honest, upfront rental rates.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="how-it-works">
+    <div class="stats-container">
+        <div class="stat-item">
+            <h2>20k+</h2>
+            <p>Happy customers</p>
+        </div>
+        <div class="stat-item">
+            <h2>150+</h2>
+            <p>Count of cars</p>
+        </div>
+        <div class="stat-item">
+            <h2>15+</h2>
+            <p>Years of experince</p>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h1>How it woks</h1>
+        <p>Renting a Premium car has never been easier. Our streamlined process makes it simple for you to book and confirm your vehicle of choice online</p>
+    </div>
+
+    <div class="content-grid">
+        <div class="steps-column">
+            <div class="step-card">
+                <img src="a6.png" alt="Car" class="step-thumb">
+                <div class="step-text">
+                    <h3>Choose Your Car</h3>
+                    <p>Browse our wide selection from economy to luxury and pick the perfect ride for your needs.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <img src="a7.png" alt="Booking" class="step-thumb">
+                <div class="step-text">
+                    <h3>Book Online</h3>
+                    <p>Select dates, location, and extras. Complete your booking in just a few clicks.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <img src="a8.png" alt="Enjoy" class="step-thumb">
+                <div class="step-text">
+                    <h3>Enjoy your ride</h3>
+                    <p>We'll deliver the car to your doorstep or you can pick it up at a nearby location.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="image-column">
+            <img src="a5.png" alt="Speedometer" class="main-visual">
+        </div>
+    </div>
+</section>
+
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

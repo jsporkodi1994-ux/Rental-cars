@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+        :root {
+    --primary-teal: #1bc1d7;
+    --bg-specs: #f8f9fb;
+    --border-color: #e0e6f0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fff;
+    padding: 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+/* Grid Layout */
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Card Styling */
+.car-card {
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 15px;
+    transition: box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.car-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.car-info h3 { margin: 0 0 10px 0; font-size: 1.1rem; }
+
+.price { font-size: 1.5rem; margin-bottom: 15px; }
+.price span { font-size: 0.9rem; color: #777; }
+
+/* Specifications Inner Grid */
+.specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: var(--bg-specs);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.spec-item {
+    font-size: 0.8rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Footer Section */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rating { font-weight: bold; font-size: 0.95rem; }
+
+.rent-btn {
+    background-color: var(--primary-teal);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-grow: 0.6;
+}
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+
+    <div class="price-drop-page">
+    <header class="page-header">
+        <nav class="breadcrumb">Home > <strong>Price Drop</strong></nav>
+        <a href="filter.html"><button class="filter-btn">Filter <i class="fas fa-filter"></i></button></a>
+    </header>
+
+    <div class="car-grid">
+        <a href="filter.html">
+        <div class="car-card">
+            <img src="p1.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>BMW M4 2025</h3>
+                <p class="price"><strong>1,200</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 4,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Manual</div>
+                    <div class="spec-item"><i class="icon-user"></i> 7 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.7</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div></a>
+
+         <div class="car-card">
+            <img src="p2.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Porsche 911 2025</h3>
+                <p class="price"><strong>1,300</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 8,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.9</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="p3.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Mercedes-Benz 2025</h3>
+                <p class="price"><strong>1,100</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 5,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i>Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 5.0</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+        </div>
+
+
+         <div class="car-grid">
+        <div class="car-card">
+            <img src="p4.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Audi Q3 Sportback 2025</h3>
+                <p class="price"><strong>1,600</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 4,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Manual</div>
+                    <div class="spec-item"><i class="icon-user"></i> 7 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.7</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="p5.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Mercedes- Benz 2025</h3>
+                <p class="price"><strong>2,400</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 8,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.9</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="p6.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Ferrari 296 GTB 2025</h3>
+                <p class="price"><strong>1,300</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 5,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i>Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 5.0</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+        </div>
+
+         <div class="car-grid">
+        <div class="car-card">
+            <img src="p7.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Suzuki EECO 2023</h3>
+                <p class="price"><strong>1,700</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 4,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Manual</div>
+                    <div class="spec-item"><i class="icon-user"></i> 7 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.7</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+          <div class="car-card">
+            <img src="p8.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Tata mini Platinum 2024</h3>
+                <p class="price"><strong>2,200</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 8,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.9</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="p9.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Toyota Hiace 2025</h3>
+                <p class="price"><strong>1,400</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 5,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i>Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 5.0</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+        </div>
+
+         <div class="car-grid">
+        <div class="car-card">
+            <img src="p10.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Nissan Navara 2025</h3>
+                <p class="price"><strong>1,400</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 4,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Manual</div>
+                    <div class="spec-item"><i class="icon-user"></i> 7 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.7</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="p11.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>GMC Sierra 2025</h3>
+                <p class="price"><strong>3,100</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 8,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.9</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="car-card">
+            <img src="p12.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Isuzu D-Max 2025</h3>
+                <p class="price"><strong>2,500</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 5,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i>Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 5.0</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+        </div>
+</div>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

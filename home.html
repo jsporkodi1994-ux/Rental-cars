@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Document</title>
+    <style>
+
+        :root {
+    --card-bg: #ffffff;
+    --label-bg: #f3f5ff;
+    --border-color: #d1d5db;
+    --text-color: #000000;
+}
+
+ .carousel-inner img {
+    width: 100%;
+    height: 100%;
+  }
+      
+
+.bg-title {
+    position: absolute;
+    font-size: 10rem;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.image-container img {
+    width: 500px;
+    z-index: 2;
+    position: relative;
+    transition: opacity 0.4s ease; /* Fade effect for image swap */
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 30px;
+    width: 300px;
+    text-align: center;
+}
+
+.search-container {
+    background-color: #f0f2ff;
+    padding: 30px;
+    border-radius: 20px;
+    position: relative;
+    margin-bottom: 60px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.search-bar {
+    display: flex;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.input-group {
+    flex: 1;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f8f9ff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.input-wrapper i { color: #888; font-size: 14px; }
+.input-wrapper input {
+    border: none;
+    background: transparent;
+    padding: 5px 10px;
+    width: 100%;
+    font-size: 13px;
+    outline: none;
+}
+
+.search-btn {
+    background-color: #12bacc;
+    color: white;
+    border: none;
+    padding: 12px 60px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Brands Section */
+.brands-section {
+    text-align: center;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.brands-section h2 { font-size: 28px; margin-bottom: 5px; }
+.brands-section p { color: #666; margin-bottom: 40px; }
+
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.brand-card {
+    border: 1px solid #e0e4f5;
+    background: #f8f9ff;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.brand-card:hover {
+    transform: translateY(-5px);
+}
+
+.car-img img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.brand-logo {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+}
+
+.brand-logo img {
+    max-width: 70%;
+    max-height: 50%;
+    opacity: 0.6;
+}
+
+.category-grid {
+    display: grid;
+    /* 4 columns for desktop, adjustments can be made for mobile */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.category-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    overflow: hidden;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transform: translateY(-3px);
+}
+
+.image-box {
+    width: 100%;
+    height: 140px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.label-box {
+    background-color: var(--label-bg);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.label-box span {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+/* Grid Layout */
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Card Styling */
+.car-card {
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    padding: 15px;
+    transition: box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.car-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.car-info h3 { margin: 0 0 10px 0; font-size: 1.1rem; }
+
+.price { font-size: 1.5rem; margin-bottom: 15px; }
+.price span { font-size: 0.9rem; color: #777; }
+
+/* Specifications Inner Grid */
+.specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: var(--bg-specs);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.spec-item {
+    font-size: 0.8rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Footer Section */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rating { font-weight: bold; font-size: 0.95rem; }
+
+.rent-btn {
+    background-color: #1bc1d7;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-grow: 0.6;
+}
+
+.featured-section {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+/* Header styling */
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-header h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* Flex layout for the main content */
+.featured-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.text-content {
+  flex: 1;
+}
+
+.car-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.tagline {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.description {
+  color: #444;
+  line-height: 1.6;
+  font-size: 15px;
+  margin-bottom: 30px;
+  text-align: justify;
+}
+
+.explore-btn {
+  background-color: #12bacc;
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.explore-btn:hover {
+  background-color: #0e98a7;
+}
+
+/* Grid layout for the Bento gallery */
+.gallery-grid {
+  flex: 1.2;
+  display: grid;
+  grid-template-columns: 1fr 0.6fr; /* Large column and small column */
+  grid-template-rows: 1fr 1fr;      /* Two equal rows */
+  gap: 15px;
+  height: 450px;
+}
+
+.img-large {
+  grid-row: span 2; /* Spans both rows */
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+
+/* Mirror Effect Layout */
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  margin-bottom: 80px;
+}
+
+.feature-row.reverse {
+  flex-direction: row-reverse; /* Flips the order for the second section */
+}
+
+/* Text Styling */
+.text-content { flex: 1; }
+.car-title { font-size: 28px; font-weight: 800; margin-bottom: 5px; }
+.tagline { font-weight: 700; margin-bottom: 20px; font-size: 14px; }
+.description { font-size: 14px; color: #444; line-height: 1.6; margin-bottom: 25px; }
+
+.explore-btn {
+  background-color: #12bacc;
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Bento Gallery Styling */
+.gallery-grid {
+  flex: 1.2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  height: 400px;
+}
+
+.img-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.img-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.img-stack img {
+  height: calc(50% - 7.5px); /* Perfectly splits the remaining space */
+  width: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* Brand Footer */
+.brand-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 40px;
+  border-top: 1px solid #eee;
+  opacity: 0.5;
+  filter: grayscale(100%); /* Keeps logos subtle and professional */
+}
+
+.brand-footer img {
+  max-height: 30px;
+  width: auto;
+}
+
+/* Testimonials Styling */
+.testimonial-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.t-card {
+    display: flex;
+    width: 350px;
+    height: 180px;
+    align-items: center;
+}
+
+.t-content {
+    background: #e0e7ff; /* Light purple-blue */
+    padding: 20px;
+    border-radius: 15px 0 0 15px;
+    height: 150px;
+    flex: 1.5;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.t-footer {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.stars { color: #facc15; }
+
+.t-image {
+    flex: 1;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 15px;
+    /* This creates the 3D 'tilt' effect */
+    transform: perspective(500px) rotateY(-15deg);
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+}
+
+.t-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Pagination Dots */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 40px 0 80px;
+}
+
+.pagination span {
+    width: 8px;
+    height: 8px;
+    background: #ccc;
+    border-radius: 50%;
+}
+
+.active-diamond {
+    width: 15px !important;
+    height: 150px;
+    background: #fff !important;
+    border: 2px solid #ccc;
+    transform: rotate(45deg);
+    border-radius: 2px !important;
+}
+
+/* FAQ Styling */
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+
+<div id="demo" class="carousel slide" data-ride="carousel">
+
+  <!-- Indicators -->
+  <ul class="carousel-indicators">
+    <li data-target="#demo" data-slide-to="0" class="active"></li>
+    <li data-target="#demo" data-slide-to="1"></li>
+    <li data-target="#demo" data-slide-to="2"></li>
+  </ul>
+  
+  <!-- The slideshow -->
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="h1.png" alt="Los Angeles" width="1100" height="500">
+    </div>
+    <div class="carousel-item">
+      <img src="h2.png" alt="Chicago" width="1100" height="500">
+    </div>
+    <div class="carousel-item">
+      <img src="h3.png" alt="New York" width="1100" height="500">
+    </div>
+    <div class="carousel-item">
+      <img src="h4.PNG" alt="Chicago" width="1100" height="500">
+    </div>
+    <div class="carousel-item">
+      <img src="h5.png" alt="New York" width="1100" height="500">
+    </div>
+  </div>
+  
+  <!-- Left and right controls -->
+  <a class="carousel-control-prev" href="#demo" data-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </a>
+  <a class="carousel-control-next" href="#demo" data-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </a>
+
+  
+</div>
+<section class="search-container">
+        <div class="search-bar">
+            <div class="input-group">
+                <label>Departure</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="Coimbatore, Tirupur">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Return Location</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="Coimbatore, Tirupur">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Pickup Date Time</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <input type="text" placeholder="01, May, 2025 | 12:00PM">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Return Date Time</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <input type="text" placeholder="05, May, 2025 | 11:00PM">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+        <button class="search-btn">Search</button>
+    </section>
+
+    <section class="brands-section">
+        <h2>Explore Trusted Car Brands</h2>
+        <p>Rides you know, Brands you trust.</p>
+        
+        <div class="brand-grid">
+            <a href="saloon.html">
+            <div class="brand-card">
+                <div class="car-img"><img src="h6.PNG" alt="Audi"></div>
+                <div class="brand-logo"><img src="audi.PNG" alt="Audi Logo"></div>
+            </div></a>
+            <a href="pickup.html">
+            <div class="brand-card">
+                <div class="car-img"><img src="h7.PNG" alt="Jeep"></div>
+                <div class="brand-logo"><img src="jeep.PNG" alt="Audi Logo"></div>
+            </div></a>
+            <a href="offroad.html">
+            <div class="brand-card">
+                <div class="car-img"><img src="h8.PNG" alt="Mercedes"></div>
+                <div class="brand-logo"><img src="benz.PNG" alt="Mercedes Logo"></div>
+            </div></a>
+            <a href="van.html">
+            <div class="brand-card">
+                <div class="car-img"><img src="h9.PNG" alt="Hyundai"></div>
+                <div class="brand-logo"><img src="hyundai.PNG" alt="Hyundai Logo"></div>
+            </div></a>
+            <a href="sports.html">
+            <div class="brand-card">
+                <div class="car-img"><img src="h10.PNG" alt="Land Rover"></div>
+                <div class="brand-logo"><img src="land.PNG" alt="LR Logo"></div>
+            </div></a>
+        </div>
+    </section>
+
+<h2 style="text-align: center;">Drive the way You want</h2>
+<p style="text-align: center;">Your ride, Your style</p>
+    <section class="category-section">
+    <div class="category-grid">
+        <a href="saloon.html"><div class="category-card">
+            <div class="image-box">
+                <img src="h11.png" alt="Saloon">
+            </div>
+            <div class="label-box">
+                <span>Saloon</span>
+            </div>
+        </div></a>
+        <a href="pickup.html">
+        <div class="category-card">
+            <div class="image-box"><img src="h12.png" alt="Suv"></div>
+            <div class="label-box"><span>Suv</span></div>
+        </div></a>
+        <a href="van.html">
+
+        <div class="category-card">
+            <div class="image-box"><img src="h13.png" alt="Van"></div>
+            <div class="label-box"><span>Van</span></div>
+        </div></a>
+        <a href="offroad.html">
+        <div class="category-card">
+            <div class="image-box"><img src="p11.png" alt="Pickup"></div>
+            <div class="label-box"><span>Pickup</span></div>
+        </div></a>
+        <a href="sports.html">
+        <div class="category-card">
+            <div class="image-box"><img src="p3.png" alt="Sports"></div>
+            <div class="label-box"><span>Sports</span></div>
+        </div></a>
+        <a href="pickup.html">
+        <div class="category-card">
+            <div class="image-box"><img src="p2.png" alt="Off Road"></div>
+            <div class="label-box"><span>Off Road</span></div>
+        </div></a>
+        <a href="offroad.html">
+        <div class="category-card">
+            <div class="image-box"><img src="p6.png" alt="Hatchback"></div>
+            <div class="label-box"><span>Hatchback</span></div>
+        </div></a>
+        <a href="sports.html">
+        <div class="category-card">
+            <div class="image-box"><img src="pickup.png" alt="Roadster"></div>
+            <div class="label-box"><span>Roadster</span></div>
+        </div></a>
+    </div>
+</section><br><br><br>
+<h2 style="text-align: center;"> Most Popular Rides</h2>
+<p style="text-align: center;">Top Cars, top experiences.</p>
+
+ <div class="car-grid">
+    <a href="saloon.html">   
+    <div class="car-card">
+            <img src="p11.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Toyota Fortuner 2023</h3>
+                <p class="price"><strong>1,800</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 4,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Manual</div>
+                    <div class="spec-item"><i class="icon-user"></i> 7 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.7</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div></a>
+        <a href="offroad.html">
+         <div class="car-card">
+            <img src="h14.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Nissan Maxima Platium 2024</h3>
+                <p class="price"><strong>2,300</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 8,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.9</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div></a>
+        <a href="sports.html">
+             <div class="car-card">
+            <img src="h15.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Skoda Kidlaq platinum 2025</h3>
+                <p class="price"><strong>1,800</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 5,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i>Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 5.0</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div></a>
+        </div>
+
+        <section class="featured-section">
+  <div class="section-header">
+    <h2>Popular Cars, Ready to Drive</h2>
+    <p>These cars are in demand don't wait, book today!</p>
+  </div>
+
+  <div class="featured-content">
+    <div class="text-content">
+      <h1 class="car-title">Audi Q7</h1>
+      <p class="tagline">Command Attention, Drive Prestige.</p>
+      <p class="description">
+        The Audi Q7 is where power meets elegance. With bold design, 
+        advanced technology, and the confidence of quattro all-wheel drive, 
+        it offers a driving experience that's both luxurious and thrilling. 
+        Spacious, sophisticated, and unmistakably Audi—this is the SUV 
+        that redefines what it means to arrive.<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+      </p>
+      <a href="price.html" class="explore-btn">Explore</a><br><br><br><br><br><br><br><br>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="img-large">
+        <img src="h16.png" alt="Audi Front View">
+      </div>
+      <div class="img-small">
+        <img src="h17.png" alt="Audi Wheel Detail">
+      </div>
+      <div class="img-small">
+        <img src="h18.png" alt="Audi Interior">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  
+  <section class="feature-row">
+    <div class="gallery-grid">
+      <div class="img-large"><img src="h19.png" alt="BMW Front" height="30%"></div>
+      <div class="img-stack">
+        <img src="h20.png" alt="BMW Logo">
+        <img src="h21.png" alt="BMW Wheel"><br><br><br>
+      </div>
+    </div>
+    <div class="text-content"><br><br><br><br><br>
+      <h2 class="car-title">BMW M2</h2>
+      <p class="tagline">Pure Power, Perfect Control.</p>
+      <p class="description">The new BMW M2 is a compact powerhouse built for purists. With a turbocharged inline-6 engine, rear-wheel drive, and aggressive M styling, it delivers raw performance and precise handling in every turn. From the track to the street, the M2 is engineered for those who crave the ultimate driving thrill-without compromise.</p>
+      <a href="van.html" class="explore-btn">Explore</a><br><br><br><br><br><br><br><br><br><br><br><br>
+      <br><br><br><br><br><br><br><br><br><br><br><br>
+    </div>
+  </section>
+
+  <section class="feature-row reverse">
+    <div class="text-content">
+      <h2 class="car-title">MINI Cooper</h2>
+      <p class="tagline">Iconic Style, Electrifying Spirit.</p>
+      <p class="description">The 2025 MINI Cooper blends classic charm with cutting-edge innovation. With its unmistakable design, agile handling, and advanced digital cockpit, it's more than a car -it's an attitude. Whether you're zipping through city streets or hitting the open road, the new MINI delivers big fun in a compact package.</p>
+      <a href="offroad.html" class="explore-btn">Explore</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="img-large"><img src="h22.png" alt="MINI Front"></div>
+      <div class="img-stack">
+        <img src="h23.PNG" alt="Detail 1">
+        <img src="a5.png" alt="Detail 2">
+      </div>
+    </div>
+  </section>
+
+  <footer class="brand-footer"><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br>
+    <img src="audi.png" alt="Audi">
+    <img src="jeep.png" alt="Jeep">
+    <img src="opel.png" alt="Opel">
+    <img src="dacia.png" alt="Dacia">
+    <img src="renault.png" alt="Renault">
+    <img src="citroen.png" alt="Citroen">
+    <img src="benz.PNG" alt="Mercedes">
+    <img src="hyundai.png" alt="Hyundai">
+    <img src="land.PNG" alt="Land Rover">
+  </footer>
+
+</div>
+
+<section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <p class="subtitle">Trusted by Drivers Everywhere.</p>
+
+    <div class="testimonial-grid">
+        <div class="t-card">
+            <div class="t-content">
+                <p>"I rented a BMW for a weekend road trip, and the whole process was seamless."</p>
+                <div class="t-footer">
+                    <span class="name">Ravena</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+            </div>
+            <div class="t-image">
+                <img src="cu1.png" alt="Customer">
+            </div>
+        </div>
+
+        <div class="t-card middle">
+            <div class="t-content">
+                <p>"The MINI Cooper I rented was the perfect city car—fun to drive and easy to park."</p>
+                <div class="t-footer">
+                    <span class="name">Agolya</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+            </div>
+            <div class="t-image">
+                <img src="cu2.png" alt="Customer">
+            </div>
+        </div>
+
+        <div class="t-card">
+            <div class="t-content">
+                <p>"Adorable wholesale toy shop with high quality independently made bike and toys."</p>
+                <div class="t-footer">
+                    <span class="name">Muthu Ravi</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+            </div>
+            <div class="t-image">
+                <img src="cu3.png" alt="Customer">
+            </div>
+        </div>
+    </div>
+
+    <div class="pagination">
+        <span></span><span class="active-diamond"></span><span></span>
+    </div>
+</section>
+
+<section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <p class="subtitle">Everything You Need to Know Before You Hit the Road</p>
+    <section class="faq-section">
+    <div class="faq-container">
+        
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>What do I need to rent a car?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>To rent a car, you typically need a valid driver's license, a credit card in your name, and to meet the minimum age requirement (usually 21 or 25 depending on the vehicle).</p>
+            </div>
+        </div>
+
+        <div class="faq-item active">
+            <button class="faq-question">
+                <span>Can I rent a specific car model?</span>
+                <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, you can choose a specific brand or model when booking, based on availability. We offer a wide range of options, including BMW, Audi, and MINI. Availability may vary, so booking early is recommended.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Is insurance included in the rental price?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Basic insurance is often included, but we offer various supplemental coverage options for peace of mind during your rental period.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>Can I return the car at a differnt location?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>Yes, we offer one-way rentals between select locations , Additional fees may apply and availability depends on the locations chosen , check availability wehn booking your rental.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                <span>What happens if I need to cancel my reservation?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+                <p>You can cancel for free upto 24 hours before pickup , cancellation within 24 hours may incur a fee . You can cancel directly through your account or by contacting customer support.</p>
+            </div>
+        </div>
+
+        
+
+        </div>
+</section>
+
+
+<script>
+    const slides = [
+    {
+        name: "MAHINDRA",
+        color: "#5b5d61", // Dark Grey
+        img: "mahindra.png",
+        desc: "Manual Transmission for full control."
+    },
+    {
+        name: "PORSCHE",
+        color: "#1a3a5f", // Deep Blue
+        img: "porsche.png",
+        desc: "PDK Automatic for racing speeds."
+    },
+    {
+        name: "FERRARI",
+        color: "#8b0000", // Racing Red
+        img: "ferrari.png",
+        desc: "V12 engine with raw power."
+    }
+];
+
+let currentIndex = 0;
+
+function changeSlide(direction) {
+    currentIndex += direction;
+
+    // Loop back to start or end
+    if (currentIndex < 0) currentIndex = slides.length - 1;
+    if (currentIndex >= slides.length) currentIndex = 0;
+
+    const data = slides[currentIndex];
+
+    // 1. Change Background Color
+    document.getElementById('carouselBg').style.backgroundColor = data.color;
+
+    // 2. Change Brand Text
+    document.getElementById('brandName').innerText = data.name;
+
+    // 3. Smooth Image Swap
+    const carImg = document.getElementById('carImg');
+    carImg.style.opacity = 0; // Fade out
+    
+    setTimeout(() => {
+        carImg.src = data.img;
+        carImg.style.opacity = 1; // Fade in
+    }, 400);
+
+    // 4. Update Description
+    document.getElementById('featureDesc').innerText = data.desc;
+}
+</script>
+
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

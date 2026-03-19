@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .checkout-page {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Card Styles */
+.form-card {
+    background: #f8faff;
+    border: 1px solid #eef2ff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.change-btn {
+    background: #12bacc;
+    color: white;
+    border: none;
+    padding: 6px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Payment Section */
+.payment-icons {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.payment-icons img {
+    height: 35px;
+    padding: 5px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+.input-field { margin-bottom: 20px; }
+.input-field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.input-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+}
+
+.row { display: flex; gap: 20px; }
+.secure-note { font-size: 11px; color: #666; margin-bottom: 20px; }
+
+.confirm-btn {
+    width: 100%;
+    background: #12bacc;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Summary Sidebar */
+.booking-summary {
+    background: #f0f2ff;
+    border-radius: 20px;
+    padding: 20px;
+    height: fit-content;
+}
+
+.summary-car-preview img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.specs-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.mini-spec {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    text-align: left;
+}
+
+.mini-spec span { display: block; color: #888; font-size: 9px; }
+.mini-spec i { font-size: 14px; margin-bottom: 5px; display: block; }
+
+.bill-row, .bill-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.bill-total { font-size: 20px; font-weight: 800; margin-top: 15px; }
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+    <div class="checkout-page">
+    <main class="payment-form">
+        <section class="form-card">
+            <div class="card-header">
+                <h3>Contact Details</h3>
+                <button class="change-btn">Change</button>
+            </div>
+            <div class="card-body">
+                <p><strong>R.Kavin kalai</strong> &nbsp; 91 8885556666</p>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <div class="card-header">
+                <h3>Delivery Address</h3>
+                <button class="change-btn">Change</button>
+            </div>
+            <div class="card-body">
+                <p>44/1 Bharat Apartment 4C 5th Main Road, Jayanagar, Bangalore 560041.</p>
+            </div>
+        </section>
+
+        <section class="form-card payment-method">
+            <h3>Payment Method</h3>
+            <div class="payment-icons">
+                <img src="visa.PNG" alt="Visa">
+                <img src="card.PNG" alt="Mastercard">
+                <img src="paypal.PNG" alt="PayPal">
+                <img src="applepay.PNG" alt="Apple Pay">
+                <img src="gpay.PNG" alt="Google Pay">
+            </div>
+            
+            <div class="input-field">
+                <label>Enter Card Number*</label>
+                <input type="text" placeholder="Number">
+            </div>
+            
+            <div class="row">
+                <div class="input-field">
+                    <label>Validity Date</label>
+                    <input type="text" placeholder="Number">
+                </div>
+                <div class="input-field">
+                    <label>CVV*</label>
+                    <input type="text" placeholder="Number">
+                </div>
+            </div>
+            <p class="secure-note">Your card details would be securely saved for fast payment, CVV will not be stored*</p>
+            <button class="confirm-btn">Confirm Your Booking</button>
+        </section>
+    </main>
+
+    <aside class="booking-summary">
+        <div class="summary-car-preview">
+            <img src="h12.png" alt="Toyota Fortuner">
+            <div class="specs-mini-grid">
+                <div class="mini-spec"><i class="fa-solid fa-gear"></i> Gear Box<span>Manual/Auto</span></div>
+                <div class="mini-spec"><i class="fa-solid fa-gas-pump"></i> Fuel<span>Petrol</span></div>
+                <div class="mini-spec"><i class="fa-solid fa-door-open"></i> Doors<span>4</span></div>
+                <div class="mini-spec"><i class="fa-solid fa-snowflake"></i> AC<span>Yes</span></div>
+                <div class="mini-spec"><i class="fa-solid fa-chair"></i> Seats<span>7</span></div>
+                <div class="mini-spec"><i class="fa-solid fa-road"></i> Distance<span>1500</span></div>
+            </div>
+        </div>
+
+        <div class="summary-details">
+            <h3>Booking Summary</h3>
+            <div class="bill-row"><span>Toyota Fortuner 2023</span> <strong>1,800</strong></div>
+            <div class="bill-row"><span>Tax & Gst <i class="fa-solid fa-circle-question"></i></span> <strong>400</strong></div>
+            <hr>
+            <div class="bill-total"><span>Total</span> <strong>2,200</strong></div>
+        </div>
+    </aside>
+</div>
+  <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

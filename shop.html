@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Container Layout */
+.booking-container {
+    display: flex;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.car-hero { flex: 1.2; text-align: left; }
+.specs-section { flex: 1; }
+
+/* Carousel Visuals */
+.carousel-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.hero-img {
+    width: 80%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.side-preview {
+    width: 10%;
+    height: 150px;
+    background: #eef2ff;
+    border-radius: 15px;
+    opacity: 0.5;
+}
+
+/* Specifications Grid */
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.spec-tile {
+    background: #f8f9ff;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.spec-tile i {
+    background: white;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+.spec-tile p { font-size: 11px; line-height: 1.4; color: #888; }
+.spec-tile strong { color: #333; font-size: 12px; }
+
+/* Footer Action Bar */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.price-rating { display: flex; align-items: center; gap: 15px; }
+.rating { color: #facc15; font-weight: 700; }
+.price { font-size: 24px; font-weight: 800; }
+.price span { font-size: 14px; color: #888; font-weight: 400; }
+
+.rent-main-btn {
+    background: #12bacc;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* More Information Section */
+.info-box {
+    max-width: 1200px;
+    margin: 40px auto;
+    border: 1px solid #e0e6ed;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.info-box h3 {
+    background: #f0f2ff;
+    padding: 15px 25px;
+    font-size: 18px;
+}
+
+.content-placeholder {
+    height: 150px;
+    background: #fcfdff;
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.car-card {
+    background: white;
+    border: 1px solid #e0e6ed;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 15px;
+    transition: transform 0.3s ease;
+}
+
+.car-card:hover { transform: translateY(-5px); }
+
+.car-img-wrapper img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.car-info h3 { font-size: 16px; margin: 15px 0 5px; }
+.price { font-size: 22px; font-weight: 700; }
+.price span { font-size: 14px; color: #888; font-weight: 400; }
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    background: #f8f9ff;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 15px 0;
+    font-size: 11px;
+}
+
+.specs-grid i { color: #12bacc; margin-right: 5px; }
+
+.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.rating { color: #facc15; font-weight: 700; }
+.rent-btn {
+    background: #12bacc;
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+
+    <div class="page-header">
+    <nav>Home > Cars > <strong>Booking</strong></nav>
+    <button class="filter-btn">Filter <i class="fa-solid fa-sliders"></i></button>
+</div>
+
+<section class="booking-container">
+    <div class="car-hero">
+        <h1>Toyota Fortuner 2023</h1>
+        
+        <div class="carousel-main">
+            <div class="side-preview left"><img src="side.PNG"></div>
+            <img src="h12.png" alt="Toyota Fortuner 2023" class="hero-img">
+            <div class="side-preview right"><img src="side.PNG"></div>
+        </div>
+        
+        <div class="pagination-dots">
+            <span></span><span class="active-diamond"></span><span></span>
+        </div>
+    </div>
+
+    <div class="specs-section">
+        <h3>Specification</h3>
+        <div class="specs-grid">
+            <div class="spec-tile">
+                <i class="fa-solid fa-gear"></i>
+                <p><strong>Gear Box</strong><br>Manual/Auto</p>
+            </div>
+            <div class="spec-tile">
+                <i class="fa-solid fa-gas-pump"></i>
+                <p><strong>Fuel</strong><br>Petrol</p>
+            </div>
+            <div class="spec-tile">
+                <i class="fa-solid fa-door-open"></i>
+                <p><strong>Doors</strong><br>4</p>
+            </div>
+            <div class="spec-tile">
+                <i class="fa-solid fa-snowflake"></i>
+                <p><strong>Air Conditioner</strong><br>Yes</p>
+            </div>
+            <div class="spec-tile">
+                <i class="fa-solid fa-chair"></i>
+                <p><strong>Seats</strong><br>7</p>
+            </div>
+            <div class="spec-tile">
+                <i class="fa-solid fa-road"></i>
+                <p><strong>Distance</strong><br>4000</p>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <div class="price-rating">
+                <span class="rating">★ 5.0</span>
+                <span class="price">1,800<span>/day</span></span>
+            </div>
+            <a href="book.html" class="rent-main-btn">Rent a Car</a>
+        </div>
+    </div>
+</section>
+
+<section class="more-info">
+    <div class="info-box">
+        <h3>More Information</h3>
+        <div class="content-placeholder"></div>
+    </div>
+</section>
+
+  <div class="car-grid">
+    <a href="offroad.html">
+        <div class="car-card">
+            <img src="p5.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Skoda Kodlaq Platinum 2025</h3>
+                <p class="price"><strong>1,900</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 4,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Manual</div>
+                    <div class="spec-item"><i class="icon-user"></i> 7 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.7</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div></a>
+        <a href="van.html">
+         <div class="car-card">
+            <img src="s2.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Nissan Maxima Platinum 2024</h3>
+                <p class="price"><strong>2,300</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 8,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i> Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 4.9</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div></a>
+<a href="pickup.html">
+         <div class="car-card">
+            <img src="s3.png" alt="BMW M4" class="car-img">
+            <div class="car-info">
+                <h3>Skoda Kodlaq Platinum  2025</h3>
+                <p class="price"><strong>1,800</strong><span>/day</span></p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><i class="icon-clock"></i> 5,000</div>
+                    <div class="spec-item"><i class="icon-gear"></i>Auto</div>
+                    <div class="spec-item"><i class="icon-user"></i> 4 Person</div>
+                    <div class="spec-item"><i class="icon-bolt"></i> Electric</div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="rating">⭐ 5.0</div>
+                    <button class="rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div></a>
+        </div>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>
